@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xs:schema 
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.tce.sp.gov.br/audesp/xml/listaclassificacao"
+	xmlns:lcl="http://www.tce.sp.gov.br/audesp/xml/listaclassificacao"
+    xmlns:gen="http://www.tce.sp.gov.br/audesp/xml/generico"
+	xmlns:ap="http://www.tce.sp.gov.br/audesp/xml/atospessoal"
+	attributeFormDefault="unqualified"
+	elementFormDefault="qualified"
+	version="1.0" 
+    xml:lang="pt-BR">
+	
+	<xs:import namespace="http://www.tce.sp.gov.br/audesp/xml/generico" schemaLocation="../generico/AUDESP_TIPOSGENERICOS_2026_A.XSD"/>
+	<xs:import namespace="http://www.tce.sp.gov.br/audesp/xml/atospessoal" schemaLocation="../generico/AUDESP_TIPOSGENERICOS_ATOSPESSOAL_2026_A.XSD"/>
+	
+	<xs:annotation>
+        <xs:documentation>
+            <Data>2025-12-23</Data>
+            <VersaoRevisaoAnterior/>
+            <VersaoRevisaoNova>2026_A</VersaoRevisaoNova>
+            <Descricao>XSD de Lista de Classificação</Descricao>
+            <Justificativa>Modelo para 2026</Justificativa>
+            <Autor>Paulo A. Veronez Jr.</Autor>
+        </xs:documentation>
+    </xs:annotation>
+	
+	<xs:complexType name="Classificacao_t">
+        <xs:sequence>
+			<xs:element name="DadosClassificacao"	type="lcl:DadosClassificacao_t"	minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Classificados"        type="lcl:Classificados_t"		minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>               
+    </xs:complexType>	
+			
+	<xs:complexType name="DadosClassificacao_t">
+        <xs:sequence>
+			<xs:element name="CargoFuncaoEdital"		          	type="ap:CargoFuncaoEdital_t"	minOccurs="1" maxOccurs="1" />
+			<xs:element name="dataPublicacaoListaClassificacao"		type="gen:DataValida_t"			minOccurs="0" maxOccurs="1"/>
+			<xs:element name="dataAtoHomologacaoConcurso"			type="gen:DataValida_t"			minOccurs="1" maxOccurs="1"/>
+			<xs:element name="dataValidadeInicial"					type="gen:DataValida_t"			minOccurs="1" maxOccurs="1"/>
+			<xs:element name="dataPublicacaoHomologacao"		    type="gen:DataValida_t"			minOccurs="0" maxOccurs="1"/>
+			<xs:element name="cpfResponsavelHomologacao"		    type="gen:CPF_t"				minOccurs="1" maxOccurs="1"/>
+			<xs:choice>
+				<xs:element name="codigoCargoResponsavelHomologacao"	type="ap:CodigoAlphaNumericoPontoBarraTraco_t"	minOccurs="1" maxOccurs="1"/>
+				<xs:element name="codigoFuncaoResponsavelHomologacao"	type="ap:CodigoAlphaNumericoPontoBarraTraco_t"	minOccurs="1" maxOccurs="1"/>
+			</xs:choice>
+        </xs:sequence>               
+    </xs:complexType>
+	
+	<xs:complexType name="Classificados_t">
+        <xs:sequence>
+            <xs:element name="Classificado" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>	
+						<xs:element name="cpfClassificado"		   	type="gen:CPF_t"				minOccurs="1" maxOccurs="1" />
+						<xs:element name="nomeClassificado"		   	type="gen:StringNaoVazia255_t"	minOccurs="1" maxOccurs="1" />
+						<xs:element name="ordemClassificacao"		type="gen:InteiroPositivo_t"	minOccurs="1" maxOccurs="1" />
+						<xs:element name="codigoTipoGrupoEspecial"  type="ap:TipoGrupoEspecial_t"	minOccurs="0" maxOccurs="1" />
+					</xs:sequence>               
+				</xs:complexType>
+			</xs:element>	
+        </xs:sequence>
+    </xs:complexType>
+	
+	<xs:complexType name="ListaClassificacao_t">
+        <xs:sequence>
+            <xs:element name="Descritor"		            type="gen:Descritor_t"						minOccurs="1" maxOccurs="1"/>
+			<xs:element name="TipoProcessoSelecao"			type="ap:TipoProcessoSelecao_t"				minOccurs="1" maxOccurs="1"/>
+			<xs:element name="IdentificacaoProcessoSelecao"	type="ap:IdentificacaoProcessoSelecao_t"	minOccurs="1" maxOccurs="1"/>
+			<xs:element name="Classificacao"		        type="lcl:Classificacao_t"					minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>               
+    </xs:complexType>
+
+    <!-- root -->
+    <xs:element name="ListaClassificacao" type="lcl:ListaClassificacao_t" />
+
+</xs:schema>
